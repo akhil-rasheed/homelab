@@ -68,6 +68,24 @@ services:
       - 8989:8989
     restart: unless-stopped
 
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    networks:
+      - mynetwork
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    ports:
+      - 127.0.0.1:6767:6767
+      - 192.168.1.43:6767:6767
+      - 100.69.62.94:6767:6767
+    volumes:
+      - bazarr-config:/config
+      - torrent-downloads:/downloads
+    restart: unless-stopped
+
   prowlarr:
     container_name: prowlarr
     image: linuxserver/prowlarr:2.0.5
@@ -134,6 +152,7 @@ volumes:
   torrent-downloads:
   radarr-config:
   sonarr-config:
+  bazarr-config:
   prowlarr-config:
   jellyfin-config:
   qbittorrent-config:
